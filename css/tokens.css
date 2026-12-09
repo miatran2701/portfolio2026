@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Mia Tran / Portfolio system — design tokens
+   Source of truth: Figma "Portfolio system" frames
+   (Color · Typography · Layout & shape · Components).
+   Change a value here and it updates everywhere.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color: primitives ---------- */
+  --charcoal-hero: #1b1919;
+  --charcoal-work: #272727;
+  --neutral-white: #ffffff;
+  --blue-accent: #6c9fff;
+  --neutral-glass: rgba(255, 255, 255, 0.02);
+
+  /* ---------- Color: semantic roles ---------- */
+  --background-hero: var(--charcoal-hero);
+  --background-work: var(--charcoal-work);
+  --background-footer: var(--charcoal-hero);
+  --text-primary: var(--neutral-white);
+  --text-accent: var(--blue-accent);
+  --surface-glass: var(--neutral-glass);
+  --surface-media-placeholder: var(--neutral-white);
+  /* From the Figma nav components */
+  --surface-indicator: rgba(255, 255, 255, 0.3);   /* active indicator fill */
+  --surface-menu: rgba(27, 25, 25, 0.96);           /* mobile menu overlay */
+
+  /* ---------- Spacing: the six steps ---------- */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+
+  /* ---------- Shape: three corner treatments ---------- */
+  --radius-8: 8px;     /* all project media */
+  --radius-section: 50px; /* work section's lower corners (Figma: 50) — 32 tablet, 24 phone */
+  --radius-pill: 999px;/* navigation */
+
+  /* ---------- Navigation ---------- */
+  --nav-expanded-group-gap: 100px; /* named component exception */
+  --nav-condensed-gap: var(--space-8);
+  --nav-capsule-inset: var(--space-8);
+  --nav-item-pad-x: var(--space-16);
+  --nav-item-pad-y: var(--space-8);
+
+  /* ---------- Typography ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-brand: "Literata", Georgia, "Times New Roman", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 510; /* SF Pro Medium */
+  --weight-bold: 700;
+
+  /* Type/Body + Type/Label — the everyday interface size.
+     Navigation, time, Resume / LinkedIn, project names and footer links all use it.
+     20 px at 1920 px, shrinking in step with the screen (1.04167vw = 20 / 1920),
+     never below 14 px. */
+  --font-size-body: clamp(14px, 1.04167vw, 20px);
+
+  /* Type/Lead + Type/Action (mobile menu links) */
+  --font-size-lead: clamp(28px, calc((100vw - 1440px) / 40 + 28px), 40px);
+
+  /* Hero intro and work action: 35 px at 1920 px (1.82292vw = 35 / 1920). */
+  --font-size-hero-lead: clamp(22.5px, 1.82292vw, 35px);
+  --line-height-body: 1.5;  /* 30 / 20 */
+  --line-height-lead: 1.4;  /* 56 / 40 */
+
+  /* Brand-only signature: Literata Medium 320 / 448 at 1920 px */
+  --font-size-wordmark: min(16.6667vw, 320px);
+  --line-height-wordmark: 1.4;
+
+  /* ---------- Layout ---------- */
+  --grid-columns: 12;
+  --grid-gutter: var(--space-32);
+  --page-margin: var(--space-64);
+  --header-offset: 40px;   /* distance from top of viewport to the header (Full web page mockup) */
+  --section-inset: var(--space-128);
+  --row-gap: var(--space-64);
+  --label-gap: var(--space-24);
+  /* Project media is 528 px high on the 1792 px content width */
+  --media-height-ratio: calc(528 / 1792);
+
+  /* Header height = capsule inset + border + item padding + one line of body text */
+  --header-height: calc(
+    var(--font-size-body) * var(--line-height-body) + 2 * var(--nav-item-pad-y) +
+      2 * var(--nav-capsule-inset) + 2px
+  );
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tablet */
+@media (max-width: 1279px) {
+  :root {
+    --page-margin: var(--space-32);
+    --header-offset: var(--space-32);
+    --radius-section: 32px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  :root {
+    --page-margin: var(--space-16);
+    --header-offset: var(--space-16);
+    --radius-section: 24px;
+    --section-inset: var(--space-64);
+    --row-gap: var(--space-32);
+    --label-gap: var(--space-16);
+    /* Phones: the intro keeps shrinking with the screen */
+    --font-size-hero-lead: clamp(17.5px, 5.375vw, 22.5px);
+  }
+}

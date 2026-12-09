@@ -1,0 +1,599 @@
+/* ==========================================================================
+   Mia Tran / Portfolio — components & layout
+   All values come from tokens.css.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background-footer);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-8);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Type roles ---------- */
+.type-body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--weight-regular);
+}
+
+.type-label {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--weight-medium);
+}
+
+.type-lead {
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-lead);
+  font-weight: var(--weight-regular);
+}
+
+.type-action {
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-lead);
+  font-weight: var(--weight-bold);
+  color: var(--text-accent);
+}
+
+/* ==========================================================================
+   Header
+   Equal-width side zones keep the navigation page-centered.
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  z-index: 50;
+  top: var(--header-offset);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-32);
+  padding-inline: var(--page-margin);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+/* Time (left) and external links (right) stay pinned with the navigation */
+.header__time {
+  justify-self: start;
+}
+
+.header__links {
+  justify-self: end;
+  display: flex;
+  gap: var(--space-32);
+}
+
+.header__links a {
+  transition: color var(--duration-fast) ease;
+}
+
+/* Hover / keyboard focus: Resume and LinkedIn turn blue, like "Mia Tran" */
+.header__links a:hover,
+.header__links a:focus-visible {
+  color: var(--text-accent);
+}
+
+/* ---------- Nav capsule (expanded + condensed states) ---------- */
+.nav {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--nav-expanded-group-gap);
+  padding: var(--nav-capsule-inset);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  /* glass + liquid texture layers */
+  background:
+    linear-gradient(var(--surface-glass), var(--surface-glass)),
+    var(--surface-glass);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  transition:
+    gap var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) ease;
+}
+
+.nav[data-state="condensed"] {
+  gap: var(--nav-condensed-gap);
+}
+
+.nav__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nav-item-pad-y) var(--nav-item-pad-x);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--weight-regular); /* same as Resume / LinkedIn */
+  white-space: nowrap;
+}
+
+/* Active indicator fills its padded item frame */
+.nav__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--surface-indicator);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.nav__item.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Home item: name + typewriter title */
+.nav__home {
+  justify-content: flex-start;
+}
+
+.nav__name {
+  color: var(--text-accent);
+  font-weight: var(--weight-medium);
+}
+
+.nav__title {
+  display: inline-flex;
+  overflow: hidden;
+  max-width: var(--title-width, 20em);
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+  transition:
+    max-width var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) ease;
+}
+
+.nav[data-state="condensed"] .nav__title {
+  max-width: 0;
+  opacity: 0;
+}
+
+/* Reserve the width of the longest title so nothing shifts while typing */
+.nav__typed-box {
+  display: inline-grid;
+}
+
+.nav__typed-box > * {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+
+.nav__sizer {
+  display: inline-grid;
+  visibility: hidden;
+}
+
+.nav__sizer > span {
+  grid-area: 1 / 1;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.nav__menu-toggle {
+  display: none;
+  aspect-ratio: 1;
+  padding: var(--nav-item-pad-y);
+  height: calc(var(--font-size-body) * var(--line-height-body) + 2 * var(--nav-item-pad-y));
+}
+
+.nav__menu-toggle img {
+  width: 18px;
+  height: auto;
+}
+
+.nav__menu-toggle .icon-close {
+  display: none;
+  width: 15px;
+}
+
+.is-menu-open .nav__menu-toggle .icon-menu {
+  display: none;
+}
+
+.is-menu-open .nav__menu-toggle .icon-close {
+  display: block;
+}
+
+.is-menu-open .nav {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Compact header (tablet + mobile) ---------- */
+@media (max-width: 1279px) {
+  /* keep the bar's height so content clears the pinned nav */
+  .site-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header__time,
+  .header__links,
+  .nav__links {
+    display: none;
+  }
+
+  .nav {
+    justify-self: center;
+    justify-content: space-between;
+    gap: var(--space-32);
+  }
+
+  .nav[data-state="condensed"] {
+    gap: var(--space-32);
+  }
+
+  .nav__menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav {
+    justify-self: stretch;
+    gap: var(--space-8);
+  }
+
+  .nav[data-state="condensed"] {
+    gap: var(--space-8);
+  }
+
+  .nav__home {
+    padding-right: 0;
+  }
+}
+
+/* ==========================================================================
+   Mobile menu
+   ========================================================================== */
+.menu {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-32);
+  padding: calc(var(--header-offset) + var(--header-height) + var(--space-64))
+    calc(var(--page-margin) + var(--space-16))
+    calc(var(--space-64) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-menu);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.is-menu-open .menu {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.menu__divider {
+  width: min(290px, 100%);
+  height: 1px;
+}
+
+.menu__social {
+  display: flex;
+  gap: var(--space-24);
+  align-items: center;
+}
+
+.menu__social img {
+  width: 48px;
+  height: 48px;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* leave room for the pinned header */
+  padding:
+    calc(var(--header-offset) + var(--header-height) + var(--space-64))
+    var(--page-margin)
+    var(--space-64);
+  background: var(--background-hero);
+  container-type: inline-size;
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  /* 8 of 12 columns */
+  width: calc((100cqw - 11 * var(--grid-gutter)) / 12 * 8 + 7 * var(--grid-gutter));
+  max-width: 100%;
+}
+
+.hero__intro .type-lead,
+.hero__intro .type-action {
+  font-size: var(--font-size-hero-lead);
+}
+
+.hero__intro .hero__action {
+  align-self: flex-start;
+  font-weight: var(--weight-regular); /* same weight as the intro copy */
+}
+
+/* Gentle downward bounce on the arrow */
+.hero__action .arrow {
+  display: inline-block;
+  animation: arrow-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.2em);
+  }
+}
+
+@media (max-width: 1279px) {
+  .hero__intro {
+    width: 100%;
+  }
+
+  .br-desktop {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Work section + project grid
+   ========================================================================== */
+.work {
+  position: relative;
+  /* Matches the "Work Section" mockup: 64 px inset, pinned header, 128 px, grid */
+  padding:
+    calc(var(--header-offset) + var(--header-height) + var(--section-inset))
+    var(--page-margin)
+    var(--section-inset);
+  background: var(--background-work);
+  border-radius: 0 0 var(--radius-section) var(--radius-section);
+}
+
+.project-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--row-gap);
+}
+
+/* Width proportions are set per card with --span (1–12).
+   Spans in a row should add up to 12 so each row fills the content width. */
+.project-card {
+  grid-column: span var(--span, 6);
+  min-width: 0;
+}
+
+/* The whole card (image + name) is one link */
+.project-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-gap);
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card__media {
+  position: relative;
+  width: 100%;
+  height: calc(100cqw * var(--media-height-ratio));
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  background: var(--surface-media-placeholder);
+}
+
+.project-card__media img,
+.project-card__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-card__title {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--weight-regular);
+  transition: color var(--duration-fast) ease;
+}
+
+/* Hover / keyboard focus: the name turns blue, like "Mia Tran" */
+.project-card__link:hover .project-card__title,
+.project-card__link:focus-visible .project-card__title {
+  color: var(--text-accent);
+}
+
+@media (max-width: 767px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card {
+    grid-column: 1 / -1;
+  }
+
+  .project-card__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-128);
+  padding: var(--space-128) var(--page-margin) 0;
+  background: var(--background-footer);
+}
+
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-32);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-32);
+}
+
+.footer__wordmark {
+  font-family: var(--font-brand);
+  font-weight: 500;
+  font-size: var(--font-size-wordmark);
+  line-height: var(--line-height-wordmark);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    gap: var(--space-64);
+    padding-top: var(--space-64);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .hero__action .arrow {
+    animation: none;
+  }
+}
